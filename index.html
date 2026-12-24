@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Презентация</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1a24;color:#fff;font:20px/1.5 system-ui,sans-serif;text-align:center}p{padding:24px;max-width:30em}</style></head>
+<body><p id="m">Загружаю презентацию…</p><script>
+(async()=>{const m=document.getElementById('m'),k=(location.hash.match(/\.([\w-]{22})$/)||[])[1];
+if(!k){m.textContent='Презентация открывается только по полной ссылке. Попросите ее у автора.';addEventListener('hashchange',()=>location.reload());return}
+try{const b=new Uint8Array(await(await fetch('deck.bin')).arrayBuffer()),r=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0));
+const key=await crypto.subtle.importKey('raw',r,'AES-GCM',false,['decrypt']),t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)));
+document.open();document.write(t);document.close()}
+catch(e){m.textContent='Не получилось открыть. Проверьте, что ссылка скопирована целиком, и обновите страницу.'}})()
+</script></body></html>
